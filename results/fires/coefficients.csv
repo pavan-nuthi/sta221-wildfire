@@ -1,0 +1,32 @@
+feature,coefficient
+num__lat,-0.41090664390726983
+num__lon,-0.2724466916841492
+num__season_sin,-0.12612056584549972
+num__season_cos,-0.3054222702404539
+num__hour,-0.06671758256862359
+num__time_missing,0.08261401543561729
+num__prior_starts,-0.9695446200453716
+num__prior_large_share,0.17071949257489064
+num__years_since_large,-0.007011429618499793
+cat__agency_BIA,-0.4171616548343303
+cat__agency_BLM,0.0
+cat__agency_FS,0.6095803381414332
+cat__agency_FWS,-0.6771940360326839
+cat__agency_NPS,0.0
+cat__agency_ST/C&L,-1.0075919738114214
+cat__agency_infrequent_sklearn,3.107592737862827
+cat__owner_BIA,0.0
+cat__owner_BLM,0.5278573277980535
+cat__owner_BOR,0.0
+cat__owner_COUNTY,0.0
+cat__owner_FWS,0.0
+cat__owner_MISSING/NOT SPECIFIED,-0.2824491531117015
+cat__owner_MUNICIPAL/LOCAL,0.0
+cat__owner_NPS,0.12506206977460252
+cat__owner_OTHER FEDERAL,0.0
+cat__owner_PRIVATE,-0.310856705583535
+cat__owner_STATE,1.1450486584728958
+cat__owner_STATE OR PRIVATE,-1.1252005592020353
+cat__owner_TRIBAL,0.0
+cat__owner_UNDEFINED FEDERAL,0.0
+cat__owner_USFS,-0.9694015695162225
