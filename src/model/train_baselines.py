@@ -4,23 +4,17 @@ import joblib
 import numpy as np
 import pandas as pd
 from scipy.special import logit
-from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import HistGradientBoostingClassifier
-from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import log_loss
 from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from threadpoolctl import threadpool_limits
-from cohort import BASE, CATEGORIES, PROCESSED, ROOT
+from data_pipeline.cohort import BASE, CATEGORIES, PROCESSED, ROOT
+from .preprocessing import build_preprocessor
 
 
 def model(name, numeric, setting):
-    numeric_steps = make_pipeline(SimpleImputer(strategy="median"), StandardScaler())
-    encode = ColumnTransformer([
-        ("num", numeric_steps, numeric),
-        ("cat", OneHotEncoder(handle_unknown="infrequent_if_exist", min_frequency=50,
-                              sparse_output=False), CATEGORIES)])
+    encode = build_preprocessor(numeric)
     if name == "lasso":
         estimator = LogisticRegression(C=setting, penalty="l1", solver="liblinear",
                                        intercept_scaling=100, random_state=221, max_iter=1000)

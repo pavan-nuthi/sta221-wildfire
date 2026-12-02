@@ -4,7 +4,7 @@ import sqlite3
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 PROCESSED = ROOT / "data/processed"
 FEDERAL = ["FS", "BLM", "NPS", "FWS", "BIA"]
 BASE = ["lat", "lon", "season_sin", "season_cos", "hour", "time_missing",

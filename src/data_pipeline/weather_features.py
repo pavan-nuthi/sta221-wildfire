@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 from scipy.io import netcdf_file
 from scipy.ndimage import distance_transform_edt
-from cohort import PROCESSED
-from weather_download import CACHE, VARIABLES
+from data_pipeline.cohort import PROCESSED
+from data_pipeline.weather_download import CACHE, VARIABLES
 
 
 def load_grid(var, year, tail_only=False):

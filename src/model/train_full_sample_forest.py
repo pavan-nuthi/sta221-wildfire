@@ -5,7 +5,8 @@ from scipy.special import logit
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, brier_score_loss, log_loss, roc_auc_score
 
-from forest_pca import OUT, PROCESSED
+from data_pipeline.cohort import PROCESSED
+from .weather_model_training import OUT
 
 
 def evaluate_predictions(predictions):

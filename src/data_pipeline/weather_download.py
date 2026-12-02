@@ -10,7 +10,7 @@ from urllib.parse import urlencode
 from xml.etree import ElementTree
 from scipy.io import netcdf_file
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "data/raw/gridmet"
 VARIABLES = "tmmx tmmn rmax rmin vs pr vpd erc fm100 fm1000".split()
 BASE = "https://thredds.northwestknowledge.net/thredds/ncss/grid/MET"

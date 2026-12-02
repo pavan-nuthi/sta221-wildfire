@@ -7,28 +7,14 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.metrics import average_precision_score, log_loss, roc_auc_score
 from threadpoolctl import threadpool_limits
-from cohort import ROOT, PROCESSED, CATEGORIES
-from train import model
-from elastic_logit import ElasticLogit
+from data_pipeline.cohort import ROOT, PROCESSED, CATEGORIES
+from data_pipeline.fire_history import add_window
+from .preprocessing import build_preprocessor
+from .train_baselines import model
+from .elastic_logit import ElasticLogit
 
 REFERENCE = ROOT/'results/weather'
 OUT = ROOT/'results/history_elastic'
-
-
-def add_window(df):
-    dates = df.date
-    start = dates - pd.DateOffset(years=5)
-    coverage = (dates - start.clip(lower=pd.Timestamp('1992-01-01')))/(dates-start)
-    df['observed_years'] = 5*coverage
-    count = np.zeros(len(df),dtype=int)
-    for _,g in df.groupby([np.floor(df.lat*10),np.floor(df.lon*10)]):
-        ordered = g.sort_values('date').index
-        days = dates.loc[ordered].to_numpy()
-        count[ordered] = np.searchsorted(days,days)-np.searchsorted(days,start.loc[ordered])
-    df['starts_5y'] = count
-    assert (count<=df.prior_starts).all()
-    assert np.array_equal(df.loc[coverage<1,'prior_starts'],count[coverage<1])
-    assert coverage.between(0,1).all()
 
 
 def tune_penalty(df, numeric):
@@ -37,7 +23,7 @@ def tune_penalty(df, numeric):
     for end,stop in [(2000,2003),(2003,2006),(2006,2010)]:
         tr=df.year<=end
         va=df.year.between(end+1,stop)
-        encoder=model('lasso',numeric,.1)[0]
+        encoder=build_preprocessor(numeric)
         x=encoder.fit_transform(df.loc[tr,features])
         v=encoder.transform(df.loc[va,features])
         for ratio in [0,.25,.5,.75,1]:
@@ -53,7 +39,7 @@ def tune_penalty(df, numeric):
     # ridge and pure LASSO fold scores as endpoint comparisons.
     mixed = means[means.index.get_level_values('l1_ratio').isin([.25,.5,.75])]
     c,ratio=mixed.idxmin()
-    return make_pipeline(model('lasso',numeric,.1)[0],ElasticLogit(C=c,l1_ratio=ratio)),(c,ratio)
+    return make_pipeline(build_preprocessor(numeric),ElasticLogit(C=c,l1_ratio=ratio)),(c,ratio)
 
 
 def main():
